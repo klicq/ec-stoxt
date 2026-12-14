@@ -1,11 +1,11 @@
-# Stockora
+# STOXT
 
-Stockora is a browser-local inventory, purchasing and sales operations workspace for the fictional **Valtessa Industrial Supplies**. The included suppliers, customers, products, orders and movements are synthetic.
+STOXT is a browser-local inventory, purchasing and sales operations workspace for the fictional **Valtessa Industrial Supplies**. The included suppliers, customers, products, orders and movements are synthetic.
 
 ## Run locally
 
 ```bash
-npm install
+npm ci --include=dev
 npm run dev
 ```
 
@@ -20,3 +20,13 @@ For static hosting, upload the contents of `dist/` to any static file host and s
 ## Verification
 
 `npm run build` runs TypeScript checks and the production build. `npm run verify` runs focused checks for partial and final receipt, duplicate receipt rejection, sales reservation and dispatch, completion without a second deduction, transfer conservation, movement reconciliation and local data reload.
+
+## Interface languages
+
+Choose the language in the header or in Settings. Both controls use the same browser preference. The available languages are English, Italian, French, Portuguese, Spanish, German, Dutch, Simplified Chinese, Japanese, Russian, Filipino and Swedish.
+
+The app loads dictionaries from `src/locales/` on demand. Keep field values, record identifiers and storage keys stable when editing labels. Review the machine-translated copy with native speakers before public release.
+
+## Local deployment check
+
+Use the Node release in `.node-version`. Run `npm ci --include=dev`, `npm run build` and `npx wrangler dev --local` to check the static assets in `dist/` with Cloudflare response headers. The Worker name is `ec-stoxt`. No runtime credentials are required.

@@ -2,3 +2,17 @@ node_modules/
 dist/
 .verify.mjs
 *.tsbuildinfo
+
+# Local tools, build outputs and credentials
+.wrangler/
+.env*
+!.env.example
+.dev.vars*
+.taste-skill/
+playwright-report/
+test-results/
+qa/
+review/
+.audit/
+out/
+.next/

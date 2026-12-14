@@ -4,3 +4,38 @@
 
 
 .overlay:has(.modal.drawer){padding:0;justify-content:flex-end}.modal.drawer{height:100vh;max-height:100vh;border-radius:0;width:min(100%,760px)}.search-select{position:relative;min-width:0}.search-select input{height:35px;width:100%;padding:0 10px;border:1px solid #dae4da;border-radius:6px;background:#fff;color:#24392b;font-size:11px;font-weight:600}.search-select-menu{position:absolute;top:38px;left:0;right:0;z-index:120;max-height:210px;overflow:auto;background:#fff;border:1px solid #dce6da;border-radius:6px;box-shadow:0 12px 24px #21362521;padding:4px}.search-select-menu button{display:block;width:100%;border:0;background:#fff;text-align:left;padding:8px;border-radius:4px;color:#3b5040;font-size:10px}.search-select-menu button:hover,.search-select-menu button.active{background:#eaf2e8}.search-select-empty{display:block;padding:9px;color:#8b998d;font-size:10px}
+
+/* Match ExtraCompass's globe, language code and checked, native-language list. */
+.xt-language { display:flex; flex:none; align-items:center; color:inherit; }
+.xt-language button.xt-trigger { display:inline-flex; align-items:center; justify-content:center; gap:5px; background:none; border:0; padding:0 4px; color:inherit; cursor:pointer; font:600 13px/1.2 system-ui,sans-serif; min-height:44px; width:auto; }
+.xt-language:has(:popover-open) .xt-chevron { transform:rotate(180deg); }
+.xt-language .xt-options { position:fixed; inset:auto; margin:0; box-sizing:border-box; width:200px; overflow-y:auto; overscroll-behavior:contain; background:#faf9f5; color:#202625; padding:7px; border-radius:14px; box-shadow:0 14px 38px #1017192b; border:1px solid #1717101a; }
+.xt-language .xt-options button[lang] { display:flex; justify-content:space-between; align-items:center; width:100%; padding:8px 12px; border-radius:9px; min-height:44px; border:0; font:500 15px/1.3 system-ui,sans-serif; letter-spacing:normal; text-transform:none; background:transparent; color:inherit; cursor:pointer; }
+.xt-language .xt-options button[lang]:is(:hover,:focus-visible) {background:#17171010}
+.xt-language .xt-options button[aria-checked=true] {background:#202625; color:white}
+.xt-options button span {color:#ff945e}
+@media (max-width:600px) {
+ .xt-trigger svg:first-child {display:none}
+ .xt-language button.xt-trigger {min-width:44px;gap:2px;font-size:12px}
+}
+
+@media(max-width:1200px) {
+ .topbar .today-label,.topbar .top-date {display:none}
+ .topbar .top-search {min-width:0}
+}
+.topbar .top-left,.topbar .breadcrumbs,.topbar .breadcrumb {min-width:0}
+.topbar strong {overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.sidebar nav button {height:auto;min-height:38px;line-height:1.25;white-space:normal}
+.gt-card {overflow-wrap:anywhere}
+@media(max-width:500px) {
+ .topbar .top-right,.topbar .top-actions,.topbar .topbar-right {gap:3px}
+ .topbar .top-left strong,.topbar .breadcrumbs strong {max-width:22vw}
+}
+
+.demo-notice{display:flex;align-items:baseline;gap:9px;margin:0 0 16px;font-size:12px;line-height:1.5;color:#47596a}
+.demo-notice strong{display:inline-block;background:#e6eff1;color:#234955;padding:3px 8px;border-radius:5px;font-weight:600}
+.demo-warning{margin-bottom:14px;color:#9c370d;font-size:13px}
+@media(max-width:600px){.demo-notice{gap:8px;align-items:flex-start}.demo-notice span{padding-top:2px}}
+@media print{.demo-notice,.demo-warning{display:none}}
+
+@media(max-width:700px){.sidebar .collapse-btn{display:none}}

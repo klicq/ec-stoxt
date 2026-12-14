@@ -1,3 +1,4 @@
+import { type Language } from './languages'
 export type Status='Draft'|'Ordered'|'Partially Received'|'Received'|'Cancelled'|'Confirmed'|'Processing'|'Dispatched'|'Completed';
 export type Product={id:string;sku:string;name:string;category:string;supplierId:string;cost:number;price:number;threshold:number;unit:string;archived?:boolean};
 export type Warehouse={id:string;name:string;city:string;capacity:number};
@@ -7,7 +8,7 @@ export type Purchase={id:string;number:string;supplierId:string;warehouseId:stri
 export type Sale={id:string;number:string;customerId:string;warehouseId:string;date:string;due:string;status:Status;lines:Line[];discountCents:number;taxRate:number;activity:string[]};
 export type Balance={productId:string;warehouseId:string;physical:number;reserved:number};
 export type Movement={id:string;date:string;productId:string;warehouseId:string;type:string;qty:number;reference:string;user:string;reason:string};
-export type Settings={company:string;language:'en'|'it';dateFormat:'DD/MM/YYYY'|'YYYY-MM-DD';defaultWarehouse:string;taxRate:number;notifications:boolean};
+export type Settings={company:string;language:Language;dateFormat:'DD/MM/YYYY'|'YYYY-MM-DD';defaultWarehouse:string;taxRate:number;notifications:boolean};
 export type Data={version:2;products:Product[];warehouses:Warehouse[];suppliers:Party[];customers:Party[];purchases:Purchase[];sales:Sale[];balances:Balance[];movements:Movement[];settings:Settings};
 export const categories=['Bearings and mechanical components','Hydraulic components','Pneumatic equipment','Industrial fasteners','Electrical components','Transmission systems','Maintenance consumables','Industrial tools'];
 export const id=(prefix:string)=>`${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`;

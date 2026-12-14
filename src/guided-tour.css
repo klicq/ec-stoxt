@@ -1,0 +1,312 @@
+.gt-card,
+.gt-launch,
+.gt-layer {
+  --gt-paper: #fff;
+  --gt-ink: #202a26;
+  --gt-accent: #24634d;
+  --gt-radius: 12px;
+  --gt-btn: 7px;
+}
+@media (max-width: 700px) {
+  body:has(.gt-layer[open]) [data-tour='notice'] {
+    right: 0;
+    width: min(340px, calc(100vw - 32px));
+  }
+}
+.gt-card,
+.gt-launch,
+.gt-layer {
+  --gt-muted: color-mix(in srgb, var(--gt-ink) 76%, var(--gt-paper));
+  --gt-line: color-mix(in srgb, var(--gt-ink) 16%, var(--gt-paper));
+  font-family: inherit;
+  line-height: 1.45;
+}
+.gt-layer[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  background: transparent;
+  border: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  color: var(--gt-ink);
+  touch-action: pan-y;
+}
+.gt-layer,
+.gt-layer * {
+  transition-property: none;
+}
+.gt-layer::backdrop {
+  background: transparent;
+}
+.gt-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: var(--gt-radius);
+  box-shadow:
+    0 0 0 2px var(--gt-accent),
+    0 0 0 4px color-mix(in srgb, var(--gt-paper) 80%, transparent),
+    0 0 0 200vmax rgb(13 23 36 / 32%);
+}
+.gt-layer:not([data-ready]) :is(.gt-ring, .gt-card),
+.gt-layer[data-ready] .gt-wait {
+  visibility: hidden;
+}
+.gt-wait {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  padding: 12px;
+  border-radius: var(--gt-btn);
+  box-shadow: 0 2px 16px #0002;
+}
+.gt-card {
+  position: fixed;
+  width: min(358px, 100vw - 24px);
+  max-height: 65dvh;
+  padding: 19px 20px 16px;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  overflow: auto;
+  border: 1px solid var(--gt-line);
+  background: var(--gt-paper);
+  color: var(--gt-ink);
+  border-radius: var(--gt-radius);
+  box-shadow:
+    0 12px 38px rgb(15 22 32 / 17%),
+    0 2px 5px rgb(15 22 32 / 6%);
+  text-align: left;
+  font-size: 14px;
+  letter-spacing: normal;
+}
+.gt-welcome .gt-card {
+  z-index: 90;
+  right: clamp(12px, 2vw, 32px);
+  bottom: max(env(safe-area-inset-bottom), clamp(12px, 2vw, 32px));
+}
+.gt-header,
+.gt-actions,
+.gt-header span,
+.gt-card button,
+.gt-launch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.gt-header {
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-muted);
+}
+.gt-header span:first-child {
+  color: var(--gt-accent);
+}
+.gt-welcome .gt-header {
+  font-weight: 600;
+}
+.gt-meter {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+}
+.gt-meter i {
+  flex: 1;
+  height: 3px;
+  background: var(--gt-line);
+  border-radius: var(--gt-btn);
+}
+.gt-meter i[data-filled='true'] {
+  background: var(--gt-accent);
+}
+.gt-card h2 {
+  font-family: var(--gt-face, inherit);
+  font-weight: var(--gt-weight, 650);
+  font-size: var(--gt-size, 19px);
+  line-height: 1.16;
+  color: inherit;
+  letter-spacing: -0.025em;
+  margin: 16px 0 7px;
+}
+.gt-card p {
+  font: inherit;
+  line-height: 1.55;
+  color: var(--gt-muted);
+  margin: 0;
+}
+.gt-actions {
+  margin-top: 17px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.gt-card button,
+.gt-float,
+.gt-wait {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 38px;
+  border: 0;
+  cursor: pointer;
+}
+.gt-card button {
+  background: transparent;
+  color: inherit;
+  padding: 0 10px;
+  border-radius: var(--gt-btn);
+}
+.gt-card .gt-hide {
+  font-size: 12px;
+  color: var(--gt-muted);
+  margin-right: auto;
+  padding: 0 2px;
+}
+.gt-card .gt-primary {
+  background: var(--gt-accent);
+  color: var(--gt-on, #fff);
+  padding: 0 15px;
+}
+.gt-card button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gt-card .gt-primary:hover {
+  filter: brightness(1.09);
+  text-decoration: none;
+}
+.gt-card button:focus-visible,
+.gt-launch:focus-visible,
+.gt-wait:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.gt-card .gt-primary:focus-visible {
+  outline-color: var(--gt-accent);
+}
+.gt-float {
+  background: var(--gt-paper);
+  color: var(--gt-accent);
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  left: 16px;
+  border: 1px solid var(--gt-line);
+  border-radius: var(--gt-btn);
+  padding: 0 14px;
+  box-shadow: 0 2px 10px #24221912;
+  z-index: 12;
+}
+.gt-float:hover {
+  color: var(--gt-paper);
+  background: var(--gt-accent);
+}
+body:has([aria-modal='true'], dialog[open]) :is(.gt-float, .gt-welcome) {
+  display: none;
+}
+@media (max-width: 550px), (max-height: 550px) {
+  .gt-card {
+    padding: 15px;
+  }
+  .gt-card h2 {
+    margin-top: 12px;
+  }
+  .gt-actions {
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .gt-card button,
+  .gt-float {
+    min-height: 44px;
+  }
+  .gt-card button {
+    padding-inline: 6px;
+  }
+  .gt-card .gt-primary {
+    padding-inline: 11px;
+  }
+  .gt-float {
+    left: 10px;
+    padding-inline: 10px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gt-welcome .gt-card,
+  .gt-layer[data-ready] .gt-copy {
+    animation: gt-enter 180ms ease-out both;
+  }
+  @keyframes gt-enter {
+    from {
+      transform: translateY(5px);
+    }
+  }
+}
+@media print {
+  .gt-welcome,
+  .gt-launch,
+  .gt-layer[open] {
+    display: none;
+  }
+}
+
+.gt-header .gt-jump {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 6px;
+  margin: -6px;
+  border-radius: var(--gt-btn);
+  color: var(--gt-accent);
+  font: inherit;
+}
+.gt-jump span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+.gt-jump svg,
+.gt-header > span {
+  flex-shrink: 0;
+}
+.gt-jump:hover {
+  background: color-mix(in srgb, var(--gt-accent) 8%, transparent);
+}
+.gt-jump:focus-within {
+  outline: 2px solid var(--gt-accent);
+  outline-offset: 1px;
+}
+.gt-card .gt-jump select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  color: var(--gt-ink);
+  background: var(--gt-paper);
+}
+.gt-jump select :is(option, optgroup) {
+  color: var(--gt-ink);
+  background: var(--gt-paper);
+}
+@media (pointer: coarse) {
+  .gt-card .gt-jump select {
+    font-size: 16px;
+  }
+  .gt-header .gt-jump {
+    min-height: 38px;
+  }
+}
